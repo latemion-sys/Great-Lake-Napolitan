@@ -10,7 +10,7 @@ if(!ov)return;
 const LINES=[1,3,5,7.4];   // 문장이 드러나는 시각(기존 엔딩 CSS와 같음)
 
 // 핵심어 강조
-const EM=['800만 안','사라졌다','돌아가도 된다','오롯이 당신의 선택'];
+const EM=['500만 안','사라졌다','돌아가도 된다','오롯이 당신의 선택'];
 ov.querySelectorAll('.debt-ending-lines-v100 p').forEach(p=>{
  let h=p.innerHTML;EM.forEach(w=>{h=h.split(w).join('<em class="dee-em">'+w+'</em>');});p.innerHTML=h;
 });
