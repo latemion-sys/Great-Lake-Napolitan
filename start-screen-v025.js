@@ -41,8 +41,8 @@
          '<div class="landing-action-left025">'+
           '<div class="inset landing-debt025">'+
            '<div class="landing-sectionlabel025">기본 목표 · 모든 선장 공통</div>'+
-           '<h3>800만 안의 빚을 갚는다.</h3>'+
-           '<p class="muted">당신은 800만 안의 빚을 지고 대호수에 왔습니다. 그중 수중에 남은 70만 안으로 첫 항해를 준비합니다. 빚은 항구에서 자유롭게 상환할 수 있습니다.</p>'+
+           '<h3>500만 안의 빚을 갚는다.</h3>'+
+           '<p class="muted">당신은 500만 안의 빚을 지고 대호수에 왔습니다. 그중 수중에 남은 70만 안으로 첫 항해를 준비합니다. 빚은 항구에서 자유롭게 상환할 수 있습니다.</p>'+
           '</div>'+
           '<div class="inset">'+
            '<label for="captainNameInput">선장 이름 · 최대 16글자</label>'+
