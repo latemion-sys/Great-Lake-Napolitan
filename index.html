@@ -2314,7 +2314,7 @@ renderHelp=function(){
  return '<div class="inset"><h2>항해 안내 · v.1.0.0</h2>'+
  '<p>전체 호수는 총 50개이며 21-01부터 21-50까지 등장합니다. 선장 등급별로 매 출항 시 접근 가능한 호수는 4 / 8 / 12 / 16 / 20개이고 무작위로 정해집니다.</p>'+
  '<p>고래 사냥 난이도와 각 호수의 안전한 선택은 공개하지 않습니다.</p>'+
- '<p>각 호수에서는 인어를 만날 가능성이 있습니다. 전투는 동전 판정으로 진행합니다. 출항 준비와 선원 관리, 선장 정신력와 선박 손상도는 기존 방식으로 작동합니다.</p>'+
+ '<p>각 호수에서는 인어를 만날 가능성이 있습니다. 전투는 동전 판정으로 진행합니다. 출항 준비와 선원 관리, 선장 정신력과 선박 손상도는 기존 방식으로 작동합니다.</p>'+
  '<p>선장과 선박은 1~5등급이며 승선 정원은 두 등급 중 낮은 쪽으로 정해집니다. 모든 진행은 브라우저에 자동 저장되며 사망하면 업적을 제외한 현재 항해가 초기화됩니다.</p>'+
  '<p class="muted">이 게임은 Project Moon 세계관에 기반한 비영리 팬게임이며 호수와 일부 사건에는 비공식 창작 설정이 있습니다.</p></div>';
 };
@@ -3417,12 +3417,12 @@ renderPlay=function(){
 <script src="./route-selection-v111.js?v=v160-1106b"></script>
 <script src="./calamity-ending-fx-v101.js?v=cef1104a"></script>
 <script src="./voyage-balance-v151.js?v=shipwreck164-1206a"></script>
-<script src="./early-return-v157.js?v=shipwreck164-1206a"></script>
+<script src="./early-return-v157.js?v=shipwreck164-1206b"></script>
 <script src="./crew-voices-v160.js?v=v160-1106b"></script>
 <script src="./port-utility-rail-v161.js?v=v161-1106b"></script>
 <script>
 /* v.1.6.4 · 선박 손상도 표시와 침몰 사망 장면 */
-(function(){const prior=renderPlay;renderPlay=function(){const page=prior.apply(this,arguments);return state.scene==='start'?page+'<section class="inset log-update"><h3>업데이트 내역 · v.1.6.4</h3><ul><li>선박 손상도를 선박 손상도로 표기합니다. 기존 손상 수치와 계산은 유지됩니다.</li><li>선박 손상도 100으로 사망하면 법 위반과 구별되는 침몰 엔딩을 표시합니다.</li></ul></section>':page;};render();})();
+(function(){const prior=renderPlay;renderPlay=function(){const page=prior.apply(this,arguments);return state.scene==='start'?page+'<section class="inset log-update"><h3>업데이트 내역 · v.1.6.4</h3><ul><li>기존 호수 침식도 명칭을 선박 손상도로 변경합니다. 기존 손상 수치와 계산은 유지됩니다.</li><li>선박 손상도 100으로 사망하면 법 위반과 구별되는 침몰 엔딩을 표시합니다.</li></ul></section>':page;};render();})();
 </script>
 </body>
 </html>
