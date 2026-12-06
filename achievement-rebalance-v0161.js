@@ -34,7 +34,7 @@
   if(a.challenge?.event==='voyageEnd'&&a.challenge.grade>=3&&a.challenge.minVisited>=10){
    a.challenge.minVisited=LAKE_CAP[a.challenge.grade];
    const fmt=achievementReadableCondition142(a.challenge);
-   if(fmt)a.desc=fmt.replace(/선체 내구도/g,'침식 방어도');
+   if(fmt)a.desc=fmt.replace(/선체 내구도/g,'선박 손상 방어도');
   }
  }
  const definitions=[];
@@ -121,7 +121,7 @@
  ['rare','full_grade3','세 번째 등급의 끝','3등급 항해에서 호수 12개를 모두 건넌다.',{grade:3,minVisited:12}],
  ['rare','all_healthy','건강한 승선 명부','3명 이상 승선한 상태에서 전원이 건강한 채 귀항한다.',{minCrew:3,allCrewHealthy:true}],
  ['rare','recovered_from_mind','아슬한 맑은 정신','정신 상태가 30 이하인 채로 항구에 살아 돌아온다.',{maxMind:30}],
- ['rare','acid_exposure','침식된 귀항','호수 침식도가 70 이상인 채 항구로 돌아온다.',{minExposure:70}],
+ ['rare','acid_exposure','침식된 귀항','선박 손상도가 70 이상인 채 항구로 돌아온다.',{minExposure:70}],
  ['rare','ten_caught','어획 가득한 갑판','물고기 10마리 이상 보유하고 귀항한다.',{minFish:10}],
  ['rare','three_normal_run','인어 셋의 끝','한 항해에서 일반 인어 3마리를 쓰러뜨리고 귀항한다.',{minRunNormalWins:3}],
  ['rare','ship5_survivor','고급 선박의 귀환','5등급 선박을 타고 정신 상태 75 이상으로 귀항한다.',{ship:5,minMind:75}],
@@ -134,7 +134,7 @@
  ['hero','mental_limit','정신의 벼랑끝','3등급 이상 항해에서 정신 상태 15 이하로 귀항한다.',{minGrade:3,maxMind:15}],
  ['hero','whole_crew4','지켜 낸 네 사람','4등급에서 선원 손실 없이 호수 16개를 통과하고 4명 이상 함께 귀항한다.',{grade:4,minVisited:16,minCrew:4,noCrewLoss:true}],
  ['legend','zero_damage4','긁히지 않은 큰 배','4등급 항해에서 16개 호수를 모두 통과하고 피해를 한 번도 받지 않는다.',{grade:4,minVisited:16,noDamage:true}],
- ['legend','severe_five','침식의 끝자락','5등급 항해를 완주한 뒤 침식도 80 이상으로 생환한다.',{grade:5,minVisited:20,minExposure:80}],
+ ['legend','severe_five','침식의 끝자락','5등급 항해를 완주한 뒤 선박 손상도 80 이상으로 생환한다.',{grade:5,minVisited:20,minExposure:80}],
  ['legend','high_mental_full','쓰러지지 않은 정신','5등급 항해를 완주하면서 정신 상태 90 이상을 지킨다.',{grade:5,minVisited:20,minMind:90}],
  ['legend','five_no_crew_loss','마지막까지 함께','5등급 항해를 완주하면서 선원을 잃지 않고 5명 이상 귀항한다.',{grade:5,minVisited:20,minCrew:5,noCrewLoss:true}],
  ['legend','five_many_battles','살육을 넘긴 배','한 항해에서 인어 5마리를 쓰러뜨리고 5등급 항해를 완주한다.',{grade:5,minVisited:20,minRunNormalWins:5}],

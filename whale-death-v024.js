@@ -15,6 +15,7 @@ function kindNow(){
  try{
   const b=state.battle,h=state.pallidHunt161,dc=state.deathCause155;
   if(dc&&dc.kind==='pallor')return 'pallid_white';
+  if(dc&&dc.kind==='shipwreck')return null;
   if(b&&(b.type==='pallidShell161'||b.type==='pallidLure161'))return 'pallid_swallow';
   if(b&&b.type==='pallidCore161')return 'pallid_white';
   if(h&&h.phase==='stomach')return 'pallid_acid';

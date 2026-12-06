@@ -99,7 +99,7 @@ takeDamage=function(h,m){
 };
 safeCheck=function(){
  aliasMind(state);
- if((state.exposure||0)>=100){die();return false;}
+ if((state.exposure||0)>=100){if(!state.deathCause155?.kind)state.deathCause155={kind:'shipwreck'};die();return false;}
  if(state.captainMind<=0&&!state.mindJudge)state.mindJudge={stage:'pending',draft:''};
  return true;
 };
@@ -107,7 +107,7 @@ function effectsOf(item){
  const parts=[];
  if(item.atk)parts.push('전투력 +'+item.atk+(item.perCrew||item.id==='crewHarpoon'?' × 승선 선원':''));
  if(item.mind)parts.push('정신 감소량 '+item.mind+'만큼 방어');
- if(item.hull)parts.push('호수 침식 증가 '+Math.round(item.hull*100)+'% 경감');
+ if(item.hull)parts.push('선박 손상 증가 '+Math.round(item.hull*100)+'% 경감');
  return parts.join(' · ')||'장착 장비';
 }
 function workshop(block){

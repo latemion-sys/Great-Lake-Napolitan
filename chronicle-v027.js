@@ -73,7 +73,7 @@
  if(typeof die==='function'){
   const D=die;
   die=function(){
-   try{const where=state.current?lakeLabel(state.current)+'에서 ':'';add(where+'사망했다. 항해가 끝났다.',true);finish(where+'사망');}catch(e){}
+   try{const where=state.current?lakeLabel(state.current)+'에서 ':'';const sunk=state.deathCause155?.kind==='shipwreck';add(where+(sunk?'선박이 침몰했다. 항해가 끝났다.':'사망했다. 항해가 끝났다.'),true);finish(where+(sunk?'선박 침몰':'사망'));}catch(e){}
    return D.apply(this,arguments);
   };
  }

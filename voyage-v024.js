@@ -116,7 +116,7 @@ function rareScene(){
  return ''+   // 희귀 고래는 이펙트 없이 글로만 등장
   '<div class="inset warning"><div class="small">희귀 고래 · 이 호수에 사는 것</div><h2>'+esc(d.name)+'</h2><p>'+esc(d.desc)+'</p>'+
   '<p class="muted">재앙은 아니지만, 이 호수의 고래입니다. 사냥에 성공하면 '+esc(d.loot)+'을(를) 얻을 수 있습니다.</p>'+
-  tag('호수 침식도 '+state.exposure+' / 100')+' '+tag('아군 전투력 '+crewPower())+
+  tag('선박 손상도 '+state.exposure+' / 100')+' '+tag('아군 전투력 '+crewPower())+
   '<div class="stack" style="margin-top:14px">'+button('조용히 지나간다','rareAvoid','','primary')+button('희귀 고래를 사냥한다','rareHunt','','danger')+'</div></div>';
 }
 function rareAvoid(){
@@ -342,7 +342,7 @@ renderSide=function(){
  let ms=document.getElementById('mstat024');
  const main=document.querySelector('main.panel');
  if(!ms&&main){ms=document.createElement('div');ms.id='mstat024';ms.className='mstat-024';main.insertBefore(ms,main.firstChild);}
- if(ms)ms.innerHTML='<span>'+state.grade+'등급</span><span>자금 <b>'+state.gold+'</b></span><span class="'+(state.exposure>=70?'bad':'')+'">침식 <b>'+(state.exposure||0)+'</b></span><span class="'+(state.mind<=30?'bad':'')+'">선장 정신력 <b>'+state.captainMind+'</b></span>'+
+ if(ms)ms.innerHTML='<span>'+state.grade+'등급</span><span>자금 <b>'+state.gold+'</b></span><span class="'+(state.exposure>=70?'bad':'')+'">선박 손상 <b>'+(state.exposure||0)+'</b></span><span class="'+(state.mind<=30?'bad':'')+'">선장 정신력 <b>'+state.captainMind+'</b></span>'+
   (state.sea?'<span>항해 <b>'+(state.visited||[]).length+'/'+(state.offered||[]).length+'</b></span>':'')+(crossing()?'<span class="cross">주파 중</span>':'');
  if(el&&crossing()&&!el.querySelector('.cross-stat-024'))el.insertAdjacentHTML('beforeend','<div class="stat cross-stat-024"><small>대호수 주파</small><strong>'+(state.visited||[]).length+' / '+CROSS_LAKES+'</strong></div>');
  return r;

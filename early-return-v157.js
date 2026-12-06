@@ -33,7 +33,7 @@ function doRepair(id){
  state.gold-=cost;
  state.exposure=Math.max(0,wear-restored);
  if(typeof dispatchAchievement142==='function')dispatchAchievement142('repair',{id});
- log('선박 수리: 침식도 '+restored+' 감소. '+fmt(cost)+' 지불.'+
+ log('선박 수리: 선박 손상도 '+restored+' 감소. '+fmt(cost)+' 지불.'+
   (penalty()?' 회항으로 수리비 25%가 가산되었습니다.':''));
  sync();
  return true;
@@ -45,17 +45,17 @@ returnPort=function(){
  const exposure=Math.max(0,Number(ref.exposure)||0);
  const result=previousReturn.apply(this,arguments);
  if(state!==ref||!wasAtSea||ref.sea||ref.scene!=='port')return result;
- // 중도 회항 이전의 침식도를 그대로 보존하여 선박 손상으로 사용합니다.
+ // 중도 회항 이전의 선박 손상도를 그대로 보존하여 선박 손상으로 사용합니다.
  ref.exposure=exposure;
  if(remaining>0){
   ref.returnPenalty157={active:true,voyage:ref.voyage};
   log('중도 회항: 이번 정박의 모든 선박 수리비 +25%, 모든 선원 고용비 +5만 안.'+
-   (exposure?' 현재 선박 손상(침식도) '+exposure+'.':''));
+   (exposure?' 현재 선박 손상도 '+exposure+'.':''));
  }else ref.returnPenalty157={active:false,voyage:-1};
  sync();
  return result;
 };
-// 출항 준비 과정의 구형 침식도 초기화 코드를 덮어쓰고, 실제 수리 상태를 보존합니다.
+// 출항 준비 과정의 구형 선박 손상도 초기화 코드를 덮어쓰고, 실제 수리 상태를 보존합니다.
 const previousPrepare=prepareVoyage;
 prepareVoyage=function(){
  initialize();
@@ -79,7 +79,7 @@ launch=function(){
  }
  return result;
 };
-// 완주 정산에서 침식도가 초기화되더라도 마지막 호수에서 받은 피해까지 보존합니다.
+// 완주 정산에서 선박 손상도가 초기화되더라도 마지막 호수에서 받은 피해까지 보존합니다.
 const previousCompleteDamage=takeDamage;
 let completionRef=null,completionExposure=0;
 takeDamage=function(){
@@ -149,8 +149,8 @@ renderShop132=function(){
    (extra?' (회항 가산 25%)':''),'shipRepair157',item.id,'',!can);
  }).join('');
  const panel='<section class="inset ship-repair157"><h3>선박 수리</h3>'+
-  '<p>현재 선박 손상도(침식도) <strong>'+wear+'</strong> / 100. '+
-  '수리하지 않고 출항하면 이 침식도를 그대로 안고 항해합니다.</p>'+
+  '<p>현재 선박 손상도 <strong>'+wear+'</strong> / 100. '+
+  '수리하지 않고 출항하면 이 선박 손상도를 그대로 안고 항해합니다.</p>'+
   (extra?'<p class="return-fee157">중도 회항으로 이번 정박의 선박 수리비가 <strong>25% 증가</strong>합니다. '+
    '수리 횟수 제한은 없습니다.</p>':
    '<p class="muted">정상 귀항에는 회항 가산 요금이 붙지 않습니다.</p>')+
@@ -165,7 +165,7 @@ renderPlay=function(){
   '<section class="inset log-update"><h3>업데이트 내역 · v.'+VERSION+'</h3>'+
   '<ul><li>항해 중 호수 화면 상단에 붉은색 「회항한다」 버튼을 추가했습니다.</li>'+
   '<li>중도 회항한 정박에서 선박 수리비가 25%, 선원 고용비가 인원마다 5만 안 증가합니다.</li>'+
-  '<li>침식도를 선박 손상도로 사용하며 귀항 후 수리할 수 있습니다. 회항 가산은 그때마다 적용됩니다.</li>'+
+  '<li>선박 손상도를 선박 손상도로 사용하며 귀항 후 수리할 수 있습니다. 회항 가산은 그때마다 적용됩니다.</li>'+
   '<li>정상적으로 항해를 마치면 수리와 고용에 추가 비용이 붙지 않습니다.</li>'+
   '<li>항해 화면, 버튼, 사건 설명과 정비소의 글자 크기와 간격을 정돈했습니다.</li></ul></section>';
  if(state.scene==='port'&&penalty()){
@@ -187,7 +187,7 @@ renderHelp=function(){
   '<section class="inset"><h3>v.'+VERSION+' · 중도 회항과 정비 요금</h3>'+
   '<p>항해 중 호수 위의 붉은색 「회항한다」 버튼으로 남은 호수를 포기하고 항구로 돌아갈 수 있습니다. '+
   '회항은 항해 완주로 인정되지 않습니다. 재앙 전투, 전투 판정 또는 고래 조우 중에는 이용할 수 없습니다.</p>'+
-  '<p>침식도는 선박 손상도입니다. 회항하거나 정상 귀항하더라도 침식도는 남으며 항구에서 수리하면 감소합니다. '+
+  '<p>선박 손상도는 0에서 100까지 누적됩니다. 회항하거나 정상 귀항하더라도 선박 손상도는 남으며 항구에서 수리하면 감소합니다. '+
   '중도 회항한 경우에만 이번 정박에서 수리할 때마다 비용이 25% 올라가고, 선원을 고용할 때마다 5만 안이 추가됩니다. '+
   '다음 출항부터 가산 요금이 해제되며 재차 중도 회항하면 다시 적용됩니다. 정상 귀항에는 가산되지 않습니다.</p></section>';
 };

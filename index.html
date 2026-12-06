@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>대호수: The Great Lake | v.1.6.1</title>
+<title>대호수: The Great Lake | v.1.6.4</title>
 <style>
 :root{--bg:#0d1117;--panel:#161b22;--subpanel:#202833;--line:#343f4b;--text:#e8edf3;--muted:#a8b4c0;--blue:#9fc6ff;--gold:#e4bd7a;--red:#ef7b7b;--green:#8bd5a3}
 *{box-sizing:border-box}
@@ -315,7 +315,7 @@ setTimeout(function(){document.documentElement.classList.remove('ss025-wait');},
 </div>
 <div class="shell">
 <header>
- <div class="eyebrow">대호수 항해 시뮬레이션 · v.1.6.1</div>
+ <div class="eyebrow">대호수 항해 시뮬레이션 · v.1.6.4</div>
  <h1>대호수: The Great Lake</h1>
  <p class="muted">규칙을 듣고, 선원을 지키며, 50개의 서로 다른 호수 사이로 배를 모십시오. 모든 전언이 참인 것은 아닙니다.</p>
  <div class="notice">이 게임은 Project Moon 세계관을 바탕으로 비영리적인 목적으로 만들어진 팬게임입니다. 단순한 플레이를 제외한 일체의 수익성을 내는 행위를 금지합니다.</div>
@@ -415,7 +415,7 @@ const ACH=[
  {id:'lake50',tier:'legend',name:'끝없는 수역의 항해자',desc:'호수를 누적 50회 통과한다.'},
  {id:'rank5',tier:'legend',name:'다섯 번째 등급',desc:'5등급 선장이 된다.'},
  {id:'whale1',tier:'legend',name:'흉터를 남긴 퇴각',desc:'재앙의 고래에게 한 번 이상 유효 타격을 가한 뒤 전투에서 살아 도주한다.'},
- {id:'survive3',tier:'miracle',name:'기적적인 생환',desc:'호수 침식도 88 이상으로 항구에 무사히 귀환한다.'},
+ {id:'survive3',tier:'miracle',name:'기적적인 생환',desc:'선박 손상도 88 이상으로 항구에 무사히 귀환한다.'},
  {id:'great_crossing',tier:'miracle',name:'대호수를 주파한 선장',desc:'[대호수 주파]에서 랜덤한 호수 15개를 모두 건넌다.'},
  {id:'all5',tier:'unique',name:'쪽빛노인의 재림',desc:'한 목숨 동안 다섯 재앙의 고래를 모두 사냥한다.'}
 ];
@@ -627,7 +627,7 @@ function repair(){if(state.sea||state.scene!=='port'||state.gold<35||state.hull>
 function rest(){if(state.sea||state.scene!=='port'||state.gold<20||!state.crew.some(c=>c.condition>0))return;state.gold-=20;restCrew();log('선원이 휴식을 취했습니다.');sync();}
 function selectLake(id){if(!state.sea||state.scene!=='route'||!state.offered.includes(id)||state.visited.includes(id))return;state.current=id;state.scene='event';state.ruleResolved=false;state.ruleResult='';state.blueTorn=false;state.blackCollapse=false;state.mermaidResolved=false;state.forceMermaid=false;state.lakeRumorTruth=Math.random()<.58;const k=state.whalePlaces[id];if(k!==undefined && !huntedWhaleIndices143().includes(k) && !state.whaleSeen.includes(k)){state.whaleSeen.push(k);state.encounter=k;state.scene='encounter';applyWhale(k);if(!safeCheck())return;}log(LAKE_BY_ID157.get(id).name+'에 진입했습니다.');sync();}
 function applyWhale(k){const w=WHALES[k];log('재앙 조우: '+w.name);if(k===0){addPallor155(32);log('창백한 고래의 살점이 뱃전에 달라붙었습니다. 백화 위험이 증가했습니다.');}if(k===1)state.blueTorn=true;if(k===2)state.crew.forEach(c=>c.condition=Math.max(2,c.condition));if(k===3)takeDamage(9,5);if(k===4){state.crew.forEach(c=>c.condition=Math.max(c.condition,2));takeDamage(0,8);for(const c of [...state.crew]){if(Math.random()<.12){state.crew=state.crew.filter(x=>x.id!==c.id);log(ROLE[c.role].name+' 한 명이 노란 고래의 영향으로 인어로 변했습니다.');}}} }
-function escapeWhale(){if(state.scene!=='encounter'||state.encounter===null)return;const k=state.encounter;state.encounter=null;const fail=Math.random()<(k===3?.22:.12);if(fail){if(k===0){addPallor155(30);log('창백한 조직이 선원들의 손을 타고 올라왔습니다.');}takeDamage(k===3?24:14,8);log('재앙에게서 벗어나는 동안 호수 침식과 정신 피해를 입었습니다.');}else log('재앙의 시야에서 벗어났습니다.');if(!safeCheck())return;afterWhale(k);}
+function escapeWhale(){if(state.scene!=='encounter'||state.encounter===null)return;const k=state.encounter;state.encounter=null;const fail=Math.random()<(k===3?.22:.12);if(fail){if(k===0){addPallor155(30);log('창백한 조직이 선원들의 손을 타고 올라왔습니다.');}takeDamage(k===3?24:14,8);log('재앙에게서 벗어나는 동안 선박 손상과 정신 피해를 입었습니다.');}else log('재앙의 시야에서 벗어났습니다.');if(!safeCheck())return;afterWhale(k);}
 function huntWhale(){if(state.scene!=='encounter'||state.encounter===null)return;const k=state.encounter;state.encounter=null;beginBattle({type:'whale',index:k,name:WHALES[k].name,power:WHALES[k].power,need:WHALES[k].hits,won:0,history:[],after:'whale'});}
 function afterWhale(k){const encounterMermaid=!!state.normalMermaidDraw&&!state.mermaidResolved;if(encounterMermaid)state.mermaidResolved=true;if(k===3){state.blackCollapse=true;if(encounterMermaid){specialMermaid(k);}else completeLake(false,'호수 자체가 집어삼켜지는 것을 피해 달아났습니다. 이 구역의 규칙을 조사할 수 없었습니다.');return;}if(k===1)state.blueTorn=true;if(encounterMermaid){specialMermaid(k);return;}state.scene='event';state.ruleResolved=false;sync();}
 function canHuntSpecial(){const roles=state.crew.map(c=>c.role);return state.grade>=3&&roles.includes('harpoon')&&roles.includes('navigator')&&roles.some(x=>['lower','middle','upper'].includes(x));}
@@ -1723,7 +1723,7 @@ if(state.scene==='event'&&SCRIPTED_LAKE_MAP_015.has(state.current)){
 }
 
 
-/* V.0.1.5.0 - 대호수 항해 경제·선박 증급·침식도
+/* V.0.1.5.0 - 대호수 항해 경제·선박 증급·선박 손상도
    선박 명칭/등급/수치는 팬게임의 독자적 게임 시스템입니다. */
 const SHIP148=[null,
  {name:'강철 쪽배',description:'강철로 만든 소형 선박. 쪽배라는 이름과 달리 실제 크기는 일반적인 어선 정도입니다.',crew:1,price:0,resist:0},
@@ -1733,7 +1733,7 @@ const SHIP148=[null,
  {name:'원양 포경선',crew:10,price:285,resist:.20}
 ];
 const KITS148=[
- {id:'chart',name:'항구선 변동좌표 대조',description:'이번 출항 침식 증가 20% 경감',base:14,step:5},
+ {id:'chart',name:'항구선 변동좌표 대조',description:'이번 출항 손상 증가 20% 경감',base:14,step:5},
  {id:'harpoon',name:'포경선 작살줄 점검',description:'이번 출항 전투력 +12',base:18,step:6},
  {id:'supplies',name:'선원용 방호 보급품',description:'이번 출항 정신 감소량 3만큼 방어',base:14,step:5}];
 const GRADE_GEAR148={captainCharm:1,captainHarpoon:2,captainCoat:3,crewHelmet:2,crewHarpoon:3,crewTether:2,crewPouch:1};
@@ -1745,7 +1745,7 @@ function migrate148(){
  if(!Number.isFinite(state.exposure))state.exposure=Math.min(95,Math.max(0,Math.ceil((100-(state.hull??100))*.7)));
  if(!state.preparations||typeof state.preparations!=='object')state.preparations={};
  if(!Array.isArray(state.equipment))state.equipment=[];
- state.hull=100; // 기존 내구도는 침식도로 이관; 선체 체력 판정 폐지
+ state.hull=100; // 기존 내구도는 선박 손상도로 이관; 선체 체력 판정 폐지
 }
 migrate148();
 function crewCapacity148(){
@@ -1810,7 +1810,7 @@ takeDamage=function(h,m){
  if(m>0)state.mind=Math.max(0,state.mind-Math.max(1,Math.ceil(m*lengthFactor*(1-Math.min(.65,mindResist)))));
 };
 safeCheck=function(){
- migrate148();if(state.exposure>=100||state.mind<=0){die();return false;}return true;
+ migrate148();if(state.exposure>=100){if(!state.deathCause155?.kind)state.deathCause155={kind:'shipwreck'};die();return false;}if(state.mind<=0){die();return false;}return true;
 };
 /* 긴 항로일수록 동일한 공격이 차지하는 침식/정신 부담을 비례 축소.
    4·8·12·16·20개 호수를 모두 진행할 때의 누적 위험을 고려합니다. */
@@ -1867,7 +1867,7 @@ renderSide=function(){
  ['이번 출항',state.sea?state.visited.length+' / '+state.offered.length:'항구']
  ];
  $('stats').innerHTML=fields.map(f=>'<div class="stat"><small>'+f[0]+'</small><strong>'+f[1]+'</strong></div>').join('');
- $('meters').innerHTML=[['호수 침식도',state.exposure,true]].map(f=>
+ $('meters').innerHTML=[['선박 손상도',state.exposure,true]].map(f=>
  '<div class="barline"><span>'+f[0]+'</span><span>'+f[1]+' / 100</span></div><div class="meter '+
  (f[2]?f[1]>=70?'alert':'':f[1]<=30?'alert':'')+'"><span style="width:'+clamp(f[1],0,100)+'%"></span></div>').join('');
  $('sidebarCrew').innerHTML=state.crew.length?state.crew.map(c=>'<div class="inset"><b>'+
@@ -1884,7 +1884,7 @@ renderCrew=function(){
 renderShop132=function(){
  migrate148();migrate132();const ready=inShop132(),ship=SHIP148[state.shipGrade],next=SHIP148[state.shipGrade+1];
  let out='<div class="inset"><h2>항구선 · 항해 준비 상점</h2><p class="muted">'+
- '호수 침식은 귀항하면 가라앉습니다. 출항용 준비품은 한 항해 동안만 효력을 발휘합니다.</p>'+
+ '선박 손상은 귀항해도 남으며 수리로 줄일 수 있습니다. 출항용 준비품은 한 항해 동안만 효력을 발휘합니다.</p>'+
  tag('소지 '+unitMoney(state.gold))+tag('선박 '+state.shipGrade+'등급')+
  tag('다음 출항 '+unitMoney(departureFee148()))+'</div>';
  out+='<div class="inset"><h3>선박 증급</h3><p>'+ship.name+' · 승선 정원 '+ship.crew+'명</p>'+(ship.description?'<p class="muted">'+esc(ship.description)+'</p>':'');
@@ -1904,7 +1904,7 @@ renderShop132=function(){
   for(const x of SHOP_GEAR_132.filter(x=>x.group===group)){
    const rank=GRADE_GEAR148[x.id]||1,owned=state.equipment.includes(x.id);
    const effects=(x.atk?'전투력 +'+x.atk+' / ':'')+(x.mind?'정신 피해 경감 '+Math.round(x.mind*100)+'% / ':'')+
-    (x.hull?'침식 증가 경감 '+Math.round(x.hull*100)+'% / ':'');
+    (x.hull?'손상 증가 경감 '+Math.round(x.hull*100)+'% / ':'');
    out+=button(x.name+' · '+unitMoney(x.cost)+' · 선박 '+rank+'등급 · '+effects+(owned?'[구매 완료]':''),
    'shopGear',x.id,'',!ready||state.shipGrade<rank||owned||state.gold<x.cost);
   }
@@ -1925,13 +1925,13 @@ renderShop132=function(){
 const oldPlay148=renderPlay;
 renderPlay=function(){
  let page=oldPlay148();
- if(['encounter','battle'].includes(state.scene))page=page.replace(/현재 선체 \d+ \/ 100/g,'호수 침식도 '+state.exposure+' / 100');
+ if(['encounter','battle'].includes(state.scene))page=page.replace(/현재 선체 \d+ \/ 100/g,'선박 손상도 '+state.exposure+' / 100');
  if(state.scene==='port')return page+'<div class="inset"><h3>선박과 출항 경비</h3><p>'+
  esc(SHIP148[state.shipGrade].name)+' · 승선 선원 '+state.crew.length+'명</p>'+
  '<p>다음 출항 경비 '+unitMoney(departureFee148())+' · 귀항 시 계선료와 후불 급료를 정산합니다.</p>'+button('항해 준비 상점','tab','shop','primary')+'</div>';
  if(state.scene==='start')return page+'<div class="log-update"><h3>업데이트 내역 · V.0.1.5.0</h3><ul>'+
  '<li>1~5등급 선박과 승선 인원 제한</li><li>등급별 수입·출항 경비·승급 비용 재조정</li>'+
- '<li>선체 체력과 선박 수리 대신 호수 침식도와 항해 준비 도입</li></ul></div>';
+ '<li>선체 체력과 선박 수리 대신 선박 손상도와 항해 준비 도입</li></ul></div>';
  return page;
 };
 const previousNotes152=renderPlay;
@@ -1947,13 +1947,13 @@ const previousNotes149=renderPlay;
 renderPlay=function(){
  const page=previousNotes149();
  if(state.scene!=='start')return page;
- return page+'<div class="log-update"><h3>업데이트 내역 · V.0.1.5.1</h3><ul><li>자금 보유 한도를 없애고 수입·출항·귀항 비용을 조정했습니다.</li><li>선장 등급별 호수 수에 맞춰 침식도와 정신 피해 증가량을 조정했습니다.</li></ul></div>';
+ return page+'<div class="log-update"><h3>업데이트 내역 · V.0.1.5.1</h3><ul><li>자금 보유 한도를 없애고 수입·출항·귀항 비용을 조정했습니다.</li><li>선장 등급별 호수 수에 맞춰 선박 손상도와 정신 피해 증가량을 조정했습니다.</li></ul></div>';
 };
 const oldHelp148=renderHelp;
 renderHelp=function(){
  return oldHelp148().replace(/항해 안내 · v0\.1\.[\d.]+/,'항해 안내 · v0.1.5.2')
  .replace('선박 내구도는 항구 상점에서 수리할 때만 회복할 수 있습니다.',
- '선박은 1~5등급으로 나뉘며 선장 등급보다 높일 수 없습니다. 선원 정원은 선장과 선박 등급 중 낮은 쪽을 따릅니다. 호수 침식도가 100에 도달하면 항해가 끝나며 귀항하면 초기화됩니다. 출항 시 보급비와 선원 급료가 필요합니다.');
+ '선박은 1~5등급으로 나뉘며 선장 등급보다 높일 수 없습니다. 선원 정원은 선장과 선박 등급 중 낮은 쪽을 따릅니다. 선박 손상도가 100에 도달하면 배가 침몰합니다. 귀항해도 손상은 남으며 항구에서 수리할 수 있습니다. 출항 시 보급비와 선원 급료가 필요합니다.');
 };
 const previousCondition148=checkAchievementContext142;
 checkAchievementContext142=function(criteria,event,info){
@@ -1963,7 +1963,7 @@ checkAchievementContext142=function(criteria,event,info){
  }
  return previousCondition148(criteria,event,info);
 };
-for(const medal of ACH)if(medal.challenge&&medal.desc)medal.desc=medal.desc.replace(/선체 내구도/g,'침식 방어도').replace(/선체 (\d+)/g,'침식 방어도 $1');
+for(const medal of ACH)if(medal.challenge&&medal.desc)medal.desc=medal.desc.replace(/선체 내구도/g,'선박 손상 방어도').replace(/선체 (\d+)/g,'선박 손상 방어도 $1');
 document.addEventListener('click',e=>{
  const b=e.target.closest('button[data-act]');if(!b||b.disabled||busy)return;
  if(b.dataset.act==='shipUpgrade')upgradeShip148();
@@ -2186,7 +2186,7 @@ function baseMedalCondition153(a){
  let base=a.desc||'';
  if(a.challenge){
   const x=achievementReadableCondition142(a.challenge);
-  if(x)base=x.replace(/선체 내구도/g,'침식 방어도').replace(/선체 (\d+)/g,'침식 방어도 $1');
+  if(x)base=x.replace(/선체 내구도/g,'선박 손상 방어도').replace(/선체 (\d+)/g,'선박 손상 방어도 $1');
   if(a.challenge.event==='choice'){
    const c=a.challenge;
    const node=SCRIPTED_LAKE_MAP_015.get(c.lake)?.nodes?.[c.stage]||STORY_DEFS[c.lake-1]?.nodes?.[c.stage];
@@ -2218,7 +2218,7 @@ function extraMedalCondition153(a){
   full5:n=>'한 목숨에서 5등급 항해 완주 '+n+'회 이상',
   clean:n=>'한 목숨에서 무피해 항해 완주 '+n+'회 이상',
   clean5:n=>'한 목숨에서 무피해 5등급 항해 완주 '+n+'회 이상',
-  maxExposure:n=>'호수 침식도 '+n+' 이하',
+  maxExposure:n=>'선박 손상도 '+n+' 이하',
   noDamage:n=>n?'이번 출항 피해 0회':'',
   noCrewLost:n=>n?'현재 목숨에서 선원 사망·상실 0명':''
  };
@@ -2314,7 +2314,7 @@ renderHelp=function(){
  return '<div class="inset"><h2>항해 안내 · v.1.0.0</h2>'+
  '<p>전체 호수는 총 50개이며 21-01부터 21-50까지 등장합니다. 선장 등급별로 매 출항 시 접근 가능한 호수는 4 / 8 / 12 / 16 / 20개이고 무작위로 정해집니다.</p>'+
  '<p>고래 사냥 난이도와 각 호수의 안전한 선택은 공개하지 않습니다.</p>'+
- '<p>각 호수에서는 인어를 만날 가능성이 있습니다. 전투는 동전 판정으로 진행합니다. 출항 준비와 선원 관리, 선장 정신력와 호수 침식도는 기존 방식으로 작동합니다.</p>'+
+ '<p>각 호수에서는 인어를 만날 가능성이 있습니다. 전투는 동전 판정으로 진행합니다. 출항 준비와 선원 관리, 선장 정신력와 선박 손상도는 기존 방식으로 작동합니다.</p>'+
  '<p>선장과 선박은 1~5등급이며 승선 정원은 두 등급 중 낮은 쪽으로 정해집니다. 모든 진행은 브라우저에 자동 저장되며 사망하면 업적을 제외한 현재 항해가 초기화됩니다.</p>'+
  '<p class="muted">이 게임은 Project Moon 세계관에 기반한 비영리 팬게임이며 호수와 일부 사건에는 비공식 창작 설정이 있습니다.</p></div>';
 };
@@ -2357,6 +2357,7 @@ function composeDeath155({captain,lake,whale,kind}){
  const who=captainGroup155(captain);
  if(kind==='pallor')return number+'-백화 현상. 창백한 조직이 배와 승선자의 몸을 뒤덮었다. '+
   who+' 모두 창백한 고래의 일부가 되었다. 그 배에서 돌아온 사람은 없었다.';
+ if(kind==='shipwreck')return number+'-선박 침몰. 선체가 파도에 휩쓸려 갈라졌다. 선원들은 들이치는 물을 퍼냈지만, 배는 이미 기울고 있었다. 선장과 선원들이 탄 배는 그 호수에서 침몰했다. 돌아온 사람은 없었다.';
  if(Number.isInteger(whale)){
   const details=[
    '고래가 입을 벌리자 배가 그대로 빨려 들어갔다. '+who+' 고래의 뱃속에서 사라졌다.',
@@ -2379,7 +2380,7 @@ die=function(){
   lake:Number.isInteger(state.current)?state.current:null,whale,kind:state.deathCause155?.kind||'ordinary'};
  const ending=composeDeath155(info);
  previousDie155();
- state.deathType155=info.kind==='pallor'?'pallor':Number.isInteger(whale)?'whale':'ordinary';
+ state.deathType155=info.kind==='pallor'?'pallor':info.kind==='shipwreck'?'shipwreck':Number.isInteger(whale)?'whale':'ordinary';
  state.storyDeath=ending;
  save();render();
 };
@@ -2387,7 +2388,7 @@ const previousRenderPlay155=renderPlay;
 renderPlay=function(){
  if(state.scene!=='dead')return previousRenderPlay155();
  const heading=state.deathType155==='pallor'?'백화된 항해':
-  state.deathType155==='whale'?'재앙의 고래':'인어의 노랫말';
+  state.deathType155==='shipwreck'?'선박 침몰':state.deathType155==='whale'?'재앙의 고래':'인어의 노랫말';
  return '<div class="inset warning"><div class="small">항해 종료</div><h2>'+esc(heading)+'</h2>'+
  '<p>'+esc(state.storyDeath||'대호수-인어의 노랫말이 하나 더 늘었다.')+'</p>'+
  '<p class="muted">선장 등급과 선원, 자금과 항해 진행은 초기화되었습니다. 이미 달성한 업적은 유지됩니다.</p>'+
@@ -2859,6 +2860,11 @@ renderPlay=function(){
  const code=captain.charCodeAt(captain.length-1);
  const batchim=code>=0xAC00&&code<=0xD7A3&&(code-0xAC00)%28!==0;
  const who=esc(captain+(batchim?'은':'는'));
+ if(state.deathType155==='shipwreck')return '<section class="death-credit-164" aria-label="선박 침몰">'+
+  '<p class="death-credit-kicker-164">대호수 · 항해 종료 · 선박 침몰</p>'+
+  '<div class="death-credit-text-164"><p>선체가 파도에 휩쓸려 갈라졌다. 선원들은 들이치는 물을 퍼냈지만, 배는 이미 기울고 있었다.</p>'+
+  '<p>'+who+' 선원들과 함께 호수에 빠졌다. 돌아온 사람은 없었다.</p></div>'+
+  '<div class="death-credit-actions-164">'+button('처음부터 다시 시작','restart','','primary')+'</div></section>';
  return '<section class="death-credit-164" aria-label="항해 종료">'+
   '<p class="death-credit-kicker-164">대호수 · 항해 종료</p>'+
   '<div class="death-credit-text-164">'+
@@ -2873,7 +2879,7 @@ renderPlay=function(){
 </script>
 <script src="./lake-script-data-v016.js?v=0160" onerror="render()"></script>
 <script src="./lake-expansion-v016.js?v=0160" onerror="render()"></script>
-<script src="./achievement-rebalance-v0161.js?v=0161"></script>
+<script src="./achievement-rebalance-v0161.js?v=shipwreck164-1206a"></script>
 <script src="./lake-script-data-v017.js?v=0170"></script>
 <script src="./lake-gameplay-v017.js?v=0170"></script>
 <script src="./lake-script-data-v018.js?v=0180"></script>
@@ -2929,25 +2935,25 @@ renderPlay=function(){
 <script src="./black-whale-wings-v024.js?v=v0253"></script>
 <script src="./yellow-whale-v024-scenes.js?v=enc1103"></script>
 <script src="./yellow-whale-v024.js?v=v0251"></script>
-<script src="./whale-death-v024.js?v=v0247"></script>
+<script src="./whale-death-v024.js?v=shipwreck164-1206a"></script>
 <script src="./encounter-fx-v037.js?v=enc1103e"></script>
 <script src="./pallid-encounter-v037.js?v=pw1103a"></script>
 <script src="./calamity-omen-v038.js?v=omen1103d"></script>
 <script src="./calamity-hunt.js?v=fishmarket1103a"></script>
 <script src="./pallid-ward.js?v=pw1030b"></script>
-<script src="./voyage-v024.js?v=economy1103b"></script>
-<script src="./start-screen-v025.js?v=debt500-1205a" onerror="document.documentElement.classList.remove('ss025-wait')"></script>
+<script src="./voyage-v024.js?v=shipwreck164-1206a"></script>
+<script src="./start-screen-v025.js?v=shipwreck164-1206a" onerror="document.documentElement.classList.remove('ss025-wait')"></script>
 <script src="./u-false-laws-v027.js?v=0271"></script>
 <script src="./u-tavern-speech-v029-a.js?v=0291"></script>
 <script src="./u-tavern-speech-v029-b.js?v=0291"></script>
 <script src="./u-law-ports-v026.js?v=premium-111-1104"></script>
 <script src="./mobile-lake-fold-preview.js?v=preview1101"></script>
-<script src="./chronicle-v027.js?v=indigo-final-1104c"></script>
+<script src="./chronicle-v027.js?v=shipwreck164-1206a"></script>
 <script src="./heart-awakening-v030.js?v=heart1102c"></script>
 <script src="./heart-gl-v032.js?v=gl1103n"></script>
 <script src="./whale-gl-v033.js?v=wgl1102"></script>
 <script src="./heart-scenes-v031.js?v=hs1111c"></script>
-<script src="./economy-workshops-v033.js?v=fishmarket1103a"></script>
+<script src="./economy-workshops-v033.js?v=shipwreck164-1206a"></script>
 <script src="./fish-market-v034.js?v=fish-rarity-702505-restored-1104"></script>
 
 <script>
@@ -3181,7 +3187,7 @@ renderPlay=function(){
   c.pending=false;c.mode=mode;c.until=passed+4;c.decidedAt=passed;
   if(mode==='detour'){
    state.exposure=clamp039((Number(state.exposure)||0)+10-(window.GREAT_LAKE_SPECIAL_CREW_100?.isActive?.('스타벅')?1:0),0,100);
-   log('[대호수 주파] 우회 선택. 침식도 +10, 다음 네 호수의 파도 확률 -5%포인트.');
+   log('[대호수 주파] 우회 선택. 선박 손상도 +10, 다음 네 호수의 파도 확률 -5%포인트.');
    if(!safeCheck())return;
   }else{
    log('[대호수 주파] 직행 선택. 다음 네 호수의 파도 확률 +5%포인트.');
@@ -3196,7 +3202,7 @@ renderPlay=function(){
    '<p>배정된 호수의 사건과 법을 모두 통과하면서 장거리 횡단에 도전합니다. 호수는 자동으로 정해지며 각 호수의 선택지는 30초 안에 골라야 합니다.</p>'+
    '<p class="muted">현재 '+state.grade+'등급 · 총 '+total()+
    '개 호수 · 처음 4개 호수는 일반 항해 · 이후 4개마다 항해 방침 결정 · 중도 귀항 또는 호수 통과 실패 시 보상 없음</p>'+
-   '<p class="muted">우회: 다음 4개 호수 파도 발생 확률 -5%포인트 및 침식도 +10. 직행: 다음 4개 호수 파도 발생 확률 +5%포인트.</p>'+
+   '<p class="muted">우회: 다음 4개 호수 파도 발생 확률 -5%포인트 및 선박 손상도 +10. 직행: 다음 4개 호수 파도 발생 확률 +5%포인트.</p>'+
    '<p class="muted">성공 보상: 자금, 영구 선체 보강 +10(기존 상한 +50), 기적 업적.</p>'+
    button('대호수 주파에 나선다','crossStart039','','danger')+'</div>';
  }
@@ -3205,7 +3211,7 @@ renderPlay=function(){
    '<h2>'+c.passes+' / '+c.total+'개 통과</h2>'+
    '<p>이어서 건널 4개 호수의 항해 방침을 결정하십시오. 항로 선택에는 시간제한이 없으며, 호수의 각 선택지는 30초 안에 골라야 합니다.</p>'+
    '<div class="stack">'+
-   button('우회한다 · 파도 -5%포인트 / 침식도 +10','crossDetour039','','primary')+
+   button('우회한다 · 파도 -5%포인트 / 선박 손상도 +10','crossDetour039','','primary')+
    button('정면으로 돌파한다 · 파도 +5%포인트','crossDirect039','','danger')+
    button('도전을 포기하고 귀항한다','return')+'</div></div>';
  }
@@ -3251,7 +3257,7 @@ renderPlay=function(){
   return priorHelp.apply(this,arguments)+
    '<div class="inset"><h3>대호수 주파</h3>'+
    '<p>선장 3등급부터 항구에서 직접 도전할 수 있습니다. 3등급 16개, 4등급 20개, 5등급 24개 호수를 자동으로 이어 건넙니다. 처음 4개 호수는 기존 파도 발생 확률을 따르며, 이후 4개 호수마다 다음 구간의 항해 방침을 고릅니다.</p>'+
-   '<p>우회하면 다음 4개 호수의 파도 발생 확률이 5%포인트 낮아지는 대신 침식도가 10 증가합니다. 직행하면 파도 발생 확률이 5%포인트 높아집니다. 호수 선택지에는 매번 30초 제한이 적용되며, 항로 선택에는 시간제한이 없습니다. 모든 호수를 성공적으로 통과해야 보상을 받습니다.</p></div>';
+   '<p>우회하면 다음 4개 호수의 파도 발생 확률이 5%포인트 낮아지는 대신 선박 손상도가 10 증가합니다. 직행하면 파도 발생 확률이 5%포인트 높아집니다. 호수 선택지에는 매번 30초 제한이 적용되며, 항로 선택에는 시간제한이 없습니다. 모든 호수를 성공적으로 통과해야 보상을 받습니다.</p></div>';
  };
  document.addEventListener('click',function(e){
   const b=e.target?.closest?.('button[data-act]');
@@ -3280,7 +3286,7 @@ renderPlay=function(){
  const SPECIAL_NAMES_100=['퀴케그','스타벅','핀'];
  const EFFECTS_100={
   '퀴케그':'전투력 +1 · 인어 사냥 시 1% 확률로 고래기름 1개 추가 획득',
-  '스타벅':'항해 중 침식도 증가량 1 감소',
+  '스타벅':'항해 중 선박 손상도 증가량 1 감소',
   '핀':'선원용 장비 및 선원 치료 비용 1만 안 할인'
  };
  function registry(){
@@ -3356,7 +3362,7 @@ renderPlay=function(){
  applyWhale=function(k){
   const ref=state,wasSea=ref.sea,st=active('스타벅'),before=Number(ref.exposure)||0,calls=starDamageCount100;
   const result=beforeWhale100.apply(this,arguments);
-  // 고래 효과가 침식도를 직접 올렸을 때만 경감하며, takeDamage와 중복 계산하지 않습니다.
+  // 고래 효과가 선박 손상도를 직접 올렸을 때만 경감하며, takeDamage와 중복 계산하지 않습니다.
   if(wasSea&&st&&state===ref&&starDamageCount100===calls&&(Number(ref.exposure)||0)>before)
    ref.exposure=Math.max(before,Number(ref.exposure)-1);
   return result;
@@ -3410,9 +3416,13 @@ renderPlay=function(){
 <script src="./crew-lastwords-v100.js?v=crew-death-mermaid-1104d"></script>
 <script src="./route-selection-v111.js?v=v160-1106b"></script>
 <script src="./calamity-ending-fx-v101.js?v=cef1104a"></script>
-<script src="./voyage-balance-v151.js?v=v151-1105c"></script>
-<script src="./early-return-v157.js?v=v157-1106a"></script>
+<script src="./voyage-balance-v151.js?v=shipwreck164-1206a"></script>
+<script src="./early-return-v157.js?v=shipwreck164-1206a"></script>
 <script src="./crew-voices-v160.js?v=v160-1106b"></script>
 <script src="./port-utility-rail-v161.js?v=v161-1106b"></script>
+<script>
+/* v.1.6.4 · 선박 손상도 표시와 침몰 사망 장면 */
+(function(){const prior=renderPlay;renderPlay=function(){const page=prior.apply(this,arguments);return state.scene==='start'?page+'<section class="inset log-update"><h3>업데이트 내역 · v.1.6.4</h3><ul><li>선박 손상도를 선박 손상도로 표기합니다. 기존 손상 수치와 계산은 유지됩니다.</li><li>선박 손상도 100으로 사망하면 법 위반과 구별되는 침몰 엔딩을 표시합니다.</li></ul></section>':page;};render();})();
+</script>
 </body>
 </html>
